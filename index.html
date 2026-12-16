@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101821">
+  <meta name="description" content="Engineering portfolio of Andres Muñoz Trasviña, a UCLA aerospace engineering student working across robotics, hardware integration, and software.">
+  <meta property="og:title" content="Andres Muñoz Trasviña | Engineering Portfolio">
+  <meta property="og:description" content="Aerospace engineering, autonomous systems, and software.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andymtt.github.io/">
+  <title>Andres Muñoz Trasviña | Engineering Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101821;
+      --panel: #16212c;
+      --line: #354454;
+      --ink: #f2f4f1;
+      --muted: #b3c1ce;
+      --accent: #d6f47b;
+      --width: 1120px;
+      font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+      scroll-behavior: smooth;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--background); line-height: 1.62; }
+    a { color: inherit; text-underline-offset: .25em; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; }
+    section, article { scroll-margin-top: 1rem; }
+    .wrap { width: min(var(--width), calc(100% - 3rem)); margin-inline: auto; }
+    .skip { position: fixed; left: 1rem; top: 1rem; z-index: 5; padding: .5rem 1rem; background: var(--accent); color: var(--background); }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header .wrap, .site-footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.4rem; }
+    .brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--ink); font-weight: 650; text-decoration: none; }
+    .mark { display: grid; place-items: center; width: 2.3rem; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; color: var(--accent); font: .75rem ui-monospace, monospace; }
+    nav { display: flex; flex-wrap: wrap; gap: .45rem 1.45rem; }
+    nav a, .site-footer a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+    nav a:hover, .site-footer a:hover, .contact-links a:hover { color: var(--accent); }
+    .hero { padding-block: clamp(4.2rem, 9vw, 8.5rem) clamp(3.6rem, 8vw, 6.8rem); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); align-items: center; gap: 3rem; }
+    .eyebrow, .project-meta, .role { font: 600 .75rem/1.5 ui-monospace, "Cascadia Mono", monospace; letter-spacing: .075em; text-transform: uppercase; }
+    .eyebrow { color: var(--accent); margin-bottom: 1rem; }
+    h1 { font-size: clamp(3rem, 7.4vw, 6.35rem); font-weight: 670; letter-spacing: -.078em; line-height: .99; }
+    h1 span { display: block; }
+    .intro { max-width: 36rem; margin-top: 1.55rem; font-size: clamp(1.03rem, 2vw, 1.22rem); color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.4rem; margin-top: 1.8rem; }
+    .primary { display: inline-flex; padding: .62rem 1.05rem; border-radius: .35rem; background: var(--accent); color: var(--background); font-weight: 680; text-decoration: none; }
+    .primary:hover { background: #edffb5; }
+    .orbit { --orbit: min(32vw, 340px); position: relative; width: var(--orbit); aspect-ratio: 1; margin-inline: auto; border-radius: 50%; background: radial-gradient(circle, #243744 0%, #101821 69%); }
+    .orbit::before, .orbit::after, .orbit-ring { content: ""; position: absolute; inset: 8%; border: 1px solid #60788a; border-radius: 50%; }
+    .orbit::after { inset: 24%; border-color: #4b626e; }
+    .orbit-ring { inset: 0; transform: rotate(-32deg) scaleY(.52); border-color: #809781; }
+    .orbit-ring::before, .orbit-ring::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%) scaleY(1.8); width: .52rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent); box-shadow: 0 0 1.1rem #d6f47899; }
+    .orbit-ring::before { left: -.23rem; }
+    .orbit-ring::after { right: -.23rem; width: .33rem; background: #97bba7; }
+    .orbit-axis { position: absolute; inset: 0; background: linear-gradient(#5a758880,#5a758880) center/1px 100% no-repeat, linear-gradient(90deg,#5a758880,#5a758880) center/100% 1px no-repeat; }
+    .orbit-core { position: absolute; inset: 43%; border: 1px solid #a7c0a8; border-radius: 50%; background: #1a2a36; display: grid; place-items: center; }
+    .orbit-core::after { content: ""; width: .44rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
+    .section { border-top: 1px solid var(--line); padding-block: clamp(2.9rem, 7vw, 5.2rem); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 1.65rem; }
+    h2 { font-size: clamp(2rem, 4.2vw, 3.4rem); letter-spacing: -.052em; font-weight: 660; }
+    .about-grid { display: grid; grid-template-columns: 1.18fr 1fr; gap: clamp(1.4rem, 5vw, 4.25rem); }
+    .about-copy { color: var(--muted); max-width: 40rem; }
+    .about-copy p + p { margin-top: .85rem; }
+    .education { display: grid; gap: 1rem; padding-inline-start: 1.15rem; border-inline-start: 1px solid var(--line); }
+    .education h3 { font-size: 1.03rem; }
+    .education p { color: var(--muted); font-size: .9rem; padding-top: .3rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .filters button { border: 1px solid var(--line); color: var(--muted); background: transparent; padding: .35rem .72rem; border-radius: .35rem; cursor: pointer; font-size: .86rem; }
+    .filters button:hover { border-color: var(--muted); }
+    .filters button[aria-pressed="true"] { color: var(--background); background: var(--accent); border-color: var(--accent); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; align-items: start; }
+    .project { --project-accent: #a8cddc; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; transition: border-color .2s; }
+    .project:hover, .project:focus-within { border-color: var(--project-accent); }
+    .project:nth-of-type(2) { --project-accent: #8ce2c8; }
+    .project:nth-of-type(3) { --project-accent: #f1c592; }
+    .project:nth-of-type(4) { --project-accent: #c0bcf8; }
+    .project:nth-of-type(5) { --project-accent: #e6afd0; }
+    .project:nth-of-type(6) { --project-accent: #d6f47b; }
+    summary { cursor: pointer; list-style: none; border-radius: .6rem; }
+    summary::-webkit-details-marker { display: none; }
+    .summary-content { display: grid; min-height: 14rem; grid-template-rows: auto auto 1fr auto; gap: .65rem; padding: 1.3rem 1.35rem 1.1rem; }
+    .project-meta { color: var(--project-accent); }
+    .project-title { font-size: clamp(1.28rem, 2.5vw, 1.78rem); font-weight: 660; letter-spacing: -.035em; line-height: 1.1; }
+    .project-description, .details-body > p, .details-body li { color: var(--muted); line-height: 1.55; }
+    .project-description { max-width: 35rem; font-size: .95rem; }
+    .project-action { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding-top: .54rem; border-top: 1px solid var(--line); font-size: .87rem; }
+    .project-action::after { content: "+"; display: grid; place-items: center; font-size: 1.25rem; width: 1.75rem; aspect-ratio: 1; color: var(--project-accent); }
+    details[open] .project-action::after { content: "−"; }
+    .collapse-label, details[open] .expand-label { display: none; }
+    details[open] .collapse-label { display: inline; }
+    .details-body { display: grid; gap: .75rem; margin-inline: 1.35rem; padding: 1rem 0 1.35rem; border-top: 1px solid var(--line); }
+    .details-body .role { color: var(--project-accent); }
+    .details-body ul { margin: 0; padding-inline-start: 1.25rem; }
+    .details-body li + li { margin-top: .35rem; }
+    .details-body a { width: fit-content; color: var(--project-accent); }
+    .tools { font-size: .85rem; }
+    .tools strong { color: var(--ink); }
+    .contact { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1.3rem 3rem; }
+    .contact p { color: var(--muted); margin-top: .75rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; }
+    .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+    @media (max-width: 740px) {
+      .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 3.25rem; }
+      .orbit { --orbit: min(47vw, 200px); margin-left: 0; }
+      .about-grid, .contact { grid-template-columns: 1fr; }
+      .section-heading { align-items: start; }
+    }
+    @media (max-width: 530px) {
+      .wrap { width: calc(100% - 2rem); }
+      .site-header .wrap { align-items: start; flex-direction: column; gap: .6rem; padding-block: .85rem; }
+      nav { gap: .45rem 1rem; }
+      .project-grid { grid-template-columns: 1fr; }
+      .summary-content { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true">AM</span> Andres Muñoz Trasviña</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/andymtt">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Aerospace Engineering · UCLA</p>
+        <h1 id="intro-title"><span>Andres Muñoz</span><span>Trasviña</span></h1>
+        <p class="intro">I work across mechanical design, electronics, and software. My projects range from an autonomous go-kart and underwater robots to data pipelines and a browser game.</p>
+        <div class="actions">
+          <a class="primary" href="#projects">Explore projects ↓</a>
+          <a href="https://www.linkedin.com/in/andres-munoz-trasvina">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="orbit" aria-hidden="true"><div class="orbit-axis"></div><div class="orbit-ring"></div><div class="orbit-core"></div></div>
+    </section>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-heading"><h2 id="about-title">About me</h2></div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>I’m an aerospace engineering student at UCLA and a member of the Rocket Project’s Vehicle Engineering subteam. I was also a founding member and secretary of Mesa Full Self Driving, where I helped build an autonomous go-kart and mentored teammates in design and coding.</p>
+          <p>I’m interested in vehicle integration, testing, and automation, especially projects that bring together hardware, software, and hands-on fabrication.</p>
+        </div>
+        <div class="education">
+          <div><h3>University of California, Los Angeles</h3><p>Aerospace Engineering · Expected June 2028</p></div>
+          <div><h3>San Diego Mesa College</h3><p>Engineering · 2024–2026</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter selected work" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="projects" aria-pressed="false">Projects</button>
+          <button type="button" data-filter="research" aria-pressed="false">Research</button>
+        </div>
+        <p id="filter-status" class="sr-only" role="status"></p>
+      </div>
+      <div class="project-grid">
+        <article class="project" id="project-kart" data-category="projects" aria-label="Autonomous go-kart">
+          <details>
+            <summary>
+              <span class="summary-content">
+                <span class="project-meta">Autonomy · Mesa Full Self Driving</span>
+                <span class="project-title">Autonomous go-kart</span>
+                <span class="project-description">Collaborated on GPS waypoint navigation and hardware integration for the kart that placed fifth nationally in the Autonomous Karting Series.</span>
+                <span class="project-action"><span class="expand-label">View case study</span><span class="collapse-label">Close case study</span></span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p class="role">Engineering intern · Founding member and secretary</p>
+              <ul>
+                <li>Helped build the kart from the ground up and worked with teammates on GPS waypoint navigation and MAVLink telemetry.</li>
+                <li>Supported mechanical and electrical integration, 3D-printed mounts, and mentored club members in design and coding.</li>
+              </ul>
+              <p class="tools"><strong>Tools</strong> · ArduRover, Cube Orange+, QGroundControl, Raspberry Pi 5, MAVLink</p>
+              <a href="https://www.sdmesa.edu/about-mesa/office-of-the-president/weekly-updates/Weekly_Updates_from_Prez_Hands_5-28-26.pdf#page=2">San Diego Mesa College race recap ↗</a>
+            </div>
+          </details>
+        </article>
+        <article class="project" id="project-robosub" data-category="projects" aria-label="Onyx and Graey">
+          <details>
+            <summary>
+              <span class="summary-content">
+                <span class="project-meta">Underwater robotics · Team Inspiration</span>
+                <span class="project-title">Onyx &amp; Graey</span>
+                <span class="project-description">Helped design, build, and test two autonomous underwater vehicles for RoboSub 2025.</span>
+                <span class="project-action"><span class="expand-label">View case study</span><span class="collapse-label">Close case study</span></span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p class="role">Robotics engineering intern</p>
+              <ul>
+                <li>Contributed to CAD and electrical integration, supported programming and in-water tests, and helped prepare autonomous boats for RoboBoat 2026.</li>
+                <li>The team’s YOLOv8 model reached 99.5% mAP@50 on held-out images from a dataset of roughly 250 images.</li>
+                <li>The RoboSub team placed second for its Technical Design Report and fourth in Design Documentation.</li>
+              </ul>
+              <p class="tools"><strong>Tools</strong> · CAD, Python, ROS, ArduSub, OpenCV, YOLOv8</p>
+              <a href="https://www.teaminspiration.global/robosub-2025">Team project and results ↗</a>
+            </div>
+          </details>
+        </article>
+        <article class="project" id="project-rockets" data-category="projects" aria-label="Rocket design and fabrication">
+          <details>
+            <summary>
+              <span class="summary-content">
+                <span class="project-meta">Aerospace · In progress</span>
+                <span class="project-title">Rocket design and fabrication</span>
+                <span class="project-description">Iterated a 3D-printed classroom rocket design and continued team rocketry work at UCLA.</span>
+                <span class="project-action"><span class="expand-label">View case study</span><span class="collapse-label">Close case study</span></span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p class="role">Class design project · Vehicle Engineering subteam member</p>
+              <ul>
+                <li>Used CAD and physical prints to review fit and revise a student rocket design.</li>
+                <li>Combined the body and fins into one print to simplify assembly and revised the external profile following design feedback.</li>
+                <li>Team rocketry work includes simulation, fabrication, and preparation for flight testing.</li>
+              </ul>
+              <p class="tools"><strong>Tools</strong> · Onshape, SolidWorks, OpenRocket, 3D printing</p>
+            </div>
+          </details>
+        </article>
+        <article class="project" id="project-neboe" data-category="projects" aria-label="Data pipelines and detection">
+          <details>
+            <summary>
+              <span class="summary-content">
+                <span class="project-meta">Data engineering · Neboe LLC</span>
+                <span class="project-title">Data pipelines and detection</span>
+                <span class="project-description">Built a Python pipeline that automated financial data collection for more than 10,000 companies.</span>
+                <span class="project-action"><span class="expand-label">View case study</span><span class="collapse-label">Close case study</span></span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p class="role">Data engineering intern</p>
+              <ul>
+                <li>Collected financial data with yfinance, screened companies using seven metrics, and generated evaluation reports and matplotlib visualizations.</li>
+                <li>Prototyped a YOLO bird detector using CUB and supplemental data to identify birds and estimate their positions in images.</li>
+              </ul>
+              <p class="tools"><strong>Tools</strong> · Python, yfinance, matplotlib, YOLO</p>
+            </div>
+          </details>
+        </article>
+        <article class="project" id="project-arcane-fury" data-category="projects" aria-label="Last Stand Arcane Fury">
+          <details>
+            <summary>
+              <span class="summary-content">
+                <span class="project-meta">Game development · Prototype</span>
+                <span class="project-title">Last Stand Arcane Fury</span>
+                <span class="project-description">An AI-assisted browser game prototype where players draw runes to cast spells and survive waves of enemies.</span>
+                <span class="project-action"><span class="expand-label">View case study</span><span class="collapse-label">Close case study</span></span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <p class="role">Personal software project</p>
+              <ul>
+                <li>Designed and iterated on gesture-based spell casting, enemy movement, animated spell effects, and health and mana feedback.</li>
+                <li>Separated combat, audio, HUD, and rune effects in the prototype. Rune input uses distance-based sampling.</li>
+                <li>Iterated on layered audio and pixel-art animations to make spells and enemy movement easier to read during waves.</li>
+              </ul>
+              <p class="tools"><strong>Tools</strong> · JavaScript, HTML Canvas, CSS, Web Audio API</p>
+            </div>
+          </details>
+        </article>
+        <article class="project" id="project-research" data-category="research" aria-label="Research and writing">
+          <details>
+            <summary>
+              <span class="summary-content">
+                <span class="project-meta">Research &amp; writing</span>
+                <span class="project-title">MEMS sensors and AI in education</span>
+                <span class="project-description">A research paper on aerospace sensing and a separate editorial about how AI is reshaping education.</span>
+                <span class="project-action"><span class="expand-label">View research summary</span><span class="collapse-label">Close research summary</span></span>
+              </span>
+            </summary>
+            <div class="details-body">
+              <ul>
+                <li><strong>MEMS sensors.</strong> Researched applications of microelectromechanical sensors in aerospace systems, including aircraft.</li>
+                <li><strong>AI in education.</strong> Wrote an editorial about the societal impact of AI and its role in changing how people learn.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>I’m open to engineering internship and project opportunities in integration, testing, and automation.</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/andres-munoz-trasvina">LinkedIn ↗</a>
+        <a href="https://github.com/andymtt">GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Andres Muñoz Trasviña</span><a href="#top">Back to top ↑</a></div></footer>
+  <script>
+    const filters = document.querySelector(".filters");
+    const buttons = [...filters.querySelectorAll("button")];
+    const projects = [...document.querySelectorAll(".project")];
+    const status = document.getElementById("filter-status");
+
+    function applyFilter(category, announce = false) {
+      buttons.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+      });
+      projects.forEach(project => {
+        project.hidden = category !== "all" && project.dataset.category !== category;
+      });
+      if (announce) {
+        const count = projects.filter(project => !project.hidden).length;
+        status.textContent = `${count} ${count === 1 ? "result" : "results"} shown.`;
+      }
+    }
+
+    function openLinkedProject() {
+      const project = projects.find(card => "#" + card.id === location.hash);
+      if (!project) return;
+
+      if (project.hidden) applyFilter("all");
+      project.querySelector("details").open = true;
+      requestAnimationFrame(() => project.scrollIntoView({block: "start"}));
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => applyFilter(button.dataset.filter, true));
+    });
+    filters.hidden = false;
+    window.addEventListener("hashchange", openLinkedProject);
+    openLinkedProject();
+  </script>
+</body>
+</html>
