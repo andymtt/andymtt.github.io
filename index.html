@@ -81,8 +81,7 @@
     .project:nth-of-type(2) { --project-accent: #8ce2c8; }
     .project:nth-of-type(3) { --project-accent: #f1c592; }
     .project:nth-of-type(4) { --project-accent: #c0bcf8; }
-    .project:nth-of-type(5) { --project-accent: #e6afd0; }
-    .project:nth-of-type(6) { --project-accent: #d6f47b; }
+    .project:nth-of-type(5) { --project-accent: #d6f47b; }
     summary { cursor: pointer; list-style: none; border-radius: .6rem; }
     summary::-webkit-details-marker { display: none; }
     .summary-content { display: grid; min-height: 14rem; grid-template-rows: auto auto 1fr auto; gap: .65rem; padding: 1.3rem 1.35rem 1.1rem; }
@@ -106,7 +105,9 @@
     .contact p { color: var(--muted); margin-top: .75rem; }
     .contact-links { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; }
     .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
-    #project-kart:has(details[open]), #project-rockets:has(details[open]) { grid-column: 1 / -1; }
+    #project-kart:has(details[open]), #project-robosub:has(details[open]), #project-rockets:has(details[open]) { grid-column: 1 / -1; }
+    .sub-vehicles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .sub-vehicles img { aspect-ratio: 5 / 4; object-fit: contain; background: var(--background); }
     .kart-overview { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem 1.5rem; align-items: start; }
     .kart-notes { display: grid; gap: .75rem; }
     .kart-notes h3 { font-size: 1.05rem; }
@@ -134,7 +135,7 @@
       .wrap { width: calc(100% - 2rem); }
       .site-header .wrap { align-items: start; flex-direction: column; gap: .6rem; padding-block: .85rem; }
       nav { gap: .45rem 1rem; }
-      .project-grid { grid-template-columns: 1fr; }
+      .project-grid, .sub-vehicles { grid-template-columns: 1fr; }
       .summary-content { min-height: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -160,7 +161,7 @@
       <div>
         <p class="eyebrow">Aerospace Engineering · UCLA</p>
         <h1 id="intro-title"><span>Andres Muñoz</span><span>Trasviña</span></h1>
-        <p class="intro">I work across mechanical design, electronics, and software. My projects range from an autonomous go-kart and underwater robots to data pipelines and a browser game.</p>
+        <p class="intro">I work across mechanical design, electronics, and software. My projects range from an autonomous go-kart and underwater robots to data pipelines and rocket design.</p>
         <div class="actions">
           <a class="primary" href="#projects">Explore projects ↓</a>
           <a href="https://www.linkedin.com/in/andres-munoz-trasvina">LinkedIn ↗</a>
@@ -240,13 +241,23 @@
             </summary>
             <div class="details-body">
               <p class="role">Robotics engineering intern</p>
+              <div class="sub-vehicles">
+                <figure class="project-figure">
+                  <img src="https://images.squarespace-cdn.com/content/v1/62d312a3f70ea76c81021b3a/1785218240205-K8K5HUXDED7H69MHYSAE/image3.png" alt="Onyx, an autonomous underwater vehicle from Team Inspiration’s RoboSub 2025 project." width="981" height="770" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                  <figcaption>Onyx</figcaption>
+                </figure>
+                <figure class="project-figure">
+                  <img src="https://images.squarespace-cdn.com/content/v1/62d312a3f70ea76c81021b3a/1785218242491-0NUQ46BPROL3844MDJ7J/image5.png" alt="Graey, the second autonomous underwater vehicle in Team Inspiration’s RoboSub 2025 project." width="852" height="701" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                  <figcaption>Graey</figcaption>
+                </figure>
+              </div>
               <ul>
                 <li>Contributed to CAD and electrical integration, supported programming and in-water tests, and helped prepare autonomous boats for RoboBoat 2026.</li>
                 <li>The team’s YOLOv8 model reached 99.5% mAP@50 on held-out images from a dataset of roughly 250 images.</li>
                 <li>The RoboSub team placed second for its Technical Design Report and fourth in Design Documentation.</li>
               </ul>
               <p class="tools"><strong>Tools</strong> · CAD, Python, ROS, ArduSub, OpenCV, YOLOv8</p>
-              <a href="https://www.teaminspiration.global/robosub-2025">Team project and results ↗</a>
+              <a href="https://www.teaminspiration.global/robosub-2025">Vehicle images and results from Team Inspiration ↗</a>
             </div>
           </details>
         </article>
@@ -315,27 +326,6 @@
                 <li>Prototyped a YOLO bird detector using CUB and supplemental data to identify birds and estimate their positions in images.</li>
               </ul>
               <p class="tools"><strong>Tools</strong> · Python, yfinance, matplotlib, YOLO</p>
-            </div>
-          </details>
-        </article>
-        <article class="project" id="project-arcane-fury" data-category="projects" aria-label="Last Stand Arcane Fury">
-          <details>
-            <summary>
-              <span class="summary-content">
-                <span class="project-meta">Game development · Prototype</span>
-                <span class="project-title">Last Stand Arcane Fury</span>
-                <span class="project-description">An AI-assisted browser game prototype where players draw runes to cast spells and survive waves of enemies.</span>
-                <span class="project-action"><span class="expand-label">View case study</span><span class="collapse-label">Close case study</span></span>
-              </span>
-            </summary>
-            <div class="details-body">
-              <p class="role">Personal software project</p>
-              <ul>
-                <li>Designed and iterated on gesture-based spell casting, enemy movement, animated spell effects, and health and mana feedback.</li>
-                <li>Separated combat, audio, HUD, and rune effects in the prototype. Rune input uses distance-based sampling.</li>
-                <li>Iterated on layered audio and pixel-art animations to make spells and enemy movement easier to read during waves.</li>
-              </ul>
-              <p class="tools"><strong>Tools</strong> · JavaScript, HTML Canvas, CSS, Web Audio API</p>
             </div>
           </details>
         </article>
